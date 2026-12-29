@@ -1,0 +1,3 @@
+*.html linguist-vendored
+Assets/TextMesh*/** linguist-vendored
+Assets/Material/Shader/Water*/** linguist-vendored
