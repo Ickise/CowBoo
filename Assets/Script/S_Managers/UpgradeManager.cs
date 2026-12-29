@@ -48,8 +48,11 @@ public class UpgradeManager : MonoBehaviour
     {
         ChooseRangeRandomUpgrade();
         SetupButtons();
-        eventSystem.SetSelectedGameObject(middleUpgradeButton.gameObject);
+
+        var firstButton = IsUpgradeAvailable(1) ? middleUpgradeButton : leftUpgradeButton;
+        eventSystem.SetSelectedGameObject(firstButton.gameObject);
     }
+
 
     private void ChooseRangeRandomUpgrade()
     {
@@ -146,8 +149,9 @@ public class UpgradeManager : MonoBehaviour
     {
         if (upgradeType == EnumUpgradeType.None) return;
 
-        var playerUpgrade = lPlayerUpgrades[(int)upgradeType];
-        if (playerUpgrade.index > 3) return;
+        var playerUpgrade = lPlayerUpgrades.Find(u => u.type == upgradeType);
+        if (playerUpgrade == null || playerUpgrade.index > 3) return;
+
 
         RisePrice();
         ApplyUpgradeEffect(upgradeType, playerUpgrade.index);
