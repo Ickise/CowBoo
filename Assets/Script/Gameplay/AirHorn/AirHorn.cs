@@ -93,7 +93,7 @@ public class AirHorn : ToolBase
     private void DetectObjectsInCone()
     {
         Vector3 coneStart = transform.position;
-        Vector3 coneDirection = Quaternion.Euler(90, 0, 0) * transform.forward;
+        Vector3 coneDirection = transform.up;
         Vector3 coneEnd = coneStart + coneDirection * coneLength;
         Collider[] objectsInCone = Physics.OverlapCapsule(coneStart, coneEnd, radius, objectLayer);
 
